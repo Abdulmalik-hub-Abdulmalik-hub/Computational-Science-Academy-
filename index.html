@@ -1,0 +1,11 @@
+
+<h1>Academy</h1>
+<div id="courses"></div>
+<script src="../assets/js/supabaseClient.js"></script>
+<script>
+async function load(){
+ const {data} = await supabase.from('courses').select('*');
+ document.getElementById("courses").innerHTML = JSON.stringify(data);
+}
+load();
+</script>
